@@ -1,0 +1,38 @@
+# OpenSCAD / slicer output
+*_preview.png
+*.csg
+*.echo
+*.deps
+*.gcode
+*.3mf
+.openscad/
+
+# Local check and verification artifacts
+/.verify-out/
+/build/
+/out/
+/tmp/
+
+# Agent and editor scratch
+.claude/settings.local.json
+.claude/agents/
+.firecrawl/
+.playwright-cli/
+.vscode/
+.idea/
+*.swp
+*~
+
+# Python helpers in scripts/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Node (none committed; keeps stray installs out)
+node_modules/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini

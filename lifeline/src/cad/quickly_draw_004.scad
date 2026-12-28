@@ -1,8 +1,6 @@
-// =============================================================
-// Quickly-Draw! Compact Vacuum Blood Sampler â€” v004
+// Quickly-Draw! Compact Vacuum Blood Sampler — v004
 // Final: connecting elbow vacutube, working mid-plane section,
 //        STL-printable individual subassembly modes.
-// =============================================================
 
 $fn = 64;
 explode    = 9;
@@ -11,7 +9,6 @@ print_part = "all";       // "all"|"bellows"|"manifold"|"housing"|
                           // "needle_disc"|"check_valve"|"button"|
                           // "plunger"|"skin_skirt"
 
-// --------- KEY DIMENSIONS (mm) ---------
 HOUSING_OD       = 34.0;
 HOUSING_WALL     = 1.6;
 
@@ -71,7 +68,6 @@ ELBOW_OD         = 5.0;
 ELBOW_BORE       = 2.5;
 ELBOW_RUN        = 8.0;
 
-// --------- HELPERS ---------
 function ez(base, idx) = base + (view_mode=="explode" ? explode*idx : 0);
 
 module coil(od, id, length, turns, wire_d=1.2){
@@ -227,7 +223,7 @@ module vacutube(){
             cylinder(d=VACUTUBE_OD+0.8, h=VACUTUBE_CAP_H, $fn=$fn);
 }
 
-// connecting elbow tube manifold port â†’ vacutube cap
+// connecting elbow tube manifold port → vacutube cap
 module elbow(){
     color("DarkRed", 0.85){
         // horizontal run
@@ -237,7 +233,7 @@ module elbow(){
                 translate([0,0,-0.1])
                     cylinder(d=ELBOW_BORE, h=ELBOW_RUN+0.2, $fn=$fn);
             }
-        // 90Â° bend down to vacutube cap
+        // 90° bend down to vacutube cap
         translate([ELBOW_RUN, 0, 0])
             difference(){
                 cylinder(d=ELBOW_OD, h=ELBOW_RUN, $fn=$fn);
@@ -270,7 +266,6 @@ module ret_spring(){
              RET_SPRING_LEN, RET_SPRING_TURNS, wire_d=1.0);
 }
 
-// =============================================================
 Z_SKIRT          = 0;
 Z_NEEDLE_DISC    = SKIN_SKIRT_H;
 Z_MANIFOLD       = Z_NEEDLE_DISC + NEEDLE_DISC_T;
@@ -283,7 +278,6 @@ Z_BUTTON         = Z_ACT_SPRING + ACT_SPRING_LEN + BUTTON_STEM_H;
 
 ASSEMBLED_H = Z_BELLOWS + BELLOWS_H + 2;
 
-// =============================================================
 module assembly(){
     translate([0,0,ez(Z_SKIRT, 0)])           skin_skirt();
     translate([0,0,ez(Z_NEEDLE_DISC, 1)])     needle_disc();
@@ -299,7 +293,6 @@ module assembly(){
         translate([0,0,Z_NEEDLE_DISC + NEEDLE_DISC_T])
             housing(ASSEMBLED_H - NEEDLE_DISC_T - SKIN_SKIRT_H);
 
-    // elbow + vacutube
     vacu_dx = (view_mode=="explode" ? explode*1.2 : 0);
     elbow_x = MANIFOLD_OD/2 + 1;
     translate([elbow_x, 0, ez(Z_MANIFOLD, 2) + MANIFOLD_T/2])
@@ -337,4 +330,3 @@ module print_dispatch(){
 }
 
 print_dispatch();
-

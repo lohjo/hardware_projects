@@ -73,6 +73,12 @@ If validation reports problems:
 - **Self-intersect**: Use `union()` to properly combine overlapping shapes
 - **Degenerate**: Check for very thin features, increase `$fn` for curves
 
+## Finding OpenSCAD
+
+The script uses `openscad` from `PATH`, then the standard macOS and Windows
+install paths. Set the `OPENSCAD` environment variable to point at a specific
+executable, for example a portable build.
+
 ## Notes
 
 - Binary STL is recommended (smaller files, faster to process)

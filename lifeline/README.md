@@ -1,8 +1,18 @@
-# Quickly-Draw! 🩸
+# Quickly-Draw!
 
-## A Fully 3D-Printable, Open-Source Compact Blood Sampler for Disaster Response and Low-Resource Settings
+## A fully 3D-printable, open-source compact blood sampler for disaster response and low-resource settings
 
 ![Quickly-Draw assembled device](src/renders/quickly_draw_003_assembled_iso.png)
+
+> **Status: MVP design.** No unit has been built or tested on a person. Every
+> performance figure below is a design target taken from the cited literature,
+> not a measurement of this device. See
+> [Known limitations and future work](#known-limitations--future-work).
+>
+> **The CAD is not the specification.** Some dimensions in the OpenSCAD model
+> were enlarged so a feature would be visible in a render. `NEEDLE_H` is
+> 1.6 mm in `quickly_draw_004.scad` where the specification calls for 600 to
+> 800 µm. Read the comment beside a dimension before you print from it.
 
 ---
 
@@ -12,7 +22,9 @@ In disaster zones and low-income communities, basic blood testing is often impos
 
 **Quickly-Draw!** is an open-source answer to this crisis: a blood sampler that works with nothing but human hands and local 3D printers.
 
-### Key Capabilities
+### Intended capabilities
+
+These are what the design aims at, not what a built unit has achieved.
 
 - **No electricity required** — purely mechanical vacuum actuation
 - **No trained operator needed** — single-button operation, patient self-applicable  
@@ -162,21 +174,21 @@ All files are released under **Creative Commons Attribution 4.0 International (C
 
 ### What's Included
 
-📁 **src/cad/**  
+**src/cad/**  
 Parametric OpenSCAD source files:
 - `quickly_draw_001.scad` — Initial prototype
 - `quickly_draw_002.scad` — Spring mechanism refinement
 - `quickly_draw_003.scad` — Full assembly with manifold
 - `quickly_draw_004.scad` — Production-optimized variant
 
-📁 **src/renders/**  
+**src/renders/**  
 High-resolution preview PNGs of each CAD iteration:
 - Isometric views (device assembly)
 - Exploded assembly diagrams
 - Cross-section views
 - Bottom views (microneedle array detail)
 
-📁 **src/stl/**  
+**src/stl/**  
 Export-ready STL files for 3D printing:
 - `quickly_draw_bellows.stl`
 - `quickly_draw_manifold.stl`
@@ -357,15 +369,20 @@ DOI: 10.1089/15209150050501952
 5. **Assemble** according to the exploded assembly diagram
 6. **Bench test** with synthetic blood (glycerol-water, viscosity-matched)
 
-Detailed assembly guide and test protocols are in the `src/` directory.
+The fabrication table above is the assembly and test guide. Dimensional
+analysis is in [dimensions.md](dimensions.md), the full technical writeup
+with references is in [quickly-draw-report.md](quickly-draw-report.md), and
+the design figures are in [src/prompts/visual_context.md](src/prompts/visual_context.md).
 
 ---
 
 ## Community & Support
 
-**GitHub:** [Open-source repository with full design files]  
-**Email:** For technical questions or deployment inquiries, contact the development team  
-**License:** Creative Commons Attribution 4.0 International (CC-BY-4.0)
+Open an issue in this repository for technical questions or deployment
+enquiries. To report a safety problem in the design, or a vulnerability, use
+GitHub private security advisories as described in
+[SECURITY.md](../SECURITY.md). Contribution guidelines are in
+[CONTRIBUTING.md](../CONTRIBUTING.md).
 
 This is a humanitarian open-source project. We welcome contributions, adaptations, and community deployment feedback.
 
@@ -386,19 +403,21 @@ Built on the shoulders of:
 
 ## License
 
-All design files, source code, and documentation are released under **Creative Commons Attribution 4.0 International (CC-BY-4.0)**.
+All design files, source code, and documentation are released under
+Creative Commons Attribution 4.0 International. The full text is in
+[LICENSE](../LICENSE).
 
-**You are free to:**
-- Share and adapt the designs for any purpose, including commercial
-- Manufacture and deploy locally
-- Contribute improvements via pull request
+You are free to share and adapt the designs for any purpose, including
+commercial use, to manufacture and deploy locally, and to contribute
+improvements. You must attribute the Quickly-Draw! contributors and include
+the licence with any redistributed files.
 
-**You must:**
-- Provide attribution to the original authors (Loh John Ray, MIG Lifeline)
-- Include a copy of the license with any redistributed files
+Some reference images in `sketches/` were generated with AI tools and the
+device was designed during a hackathon, so the chain of rights on parts of
+this material has not been established. Confirm it before relying on the
+licence commercially.
 
 ---
 
-**Last Updated:** April 2026  
-**Status:** MVP design, open-source release  
-**Contributing:** Pull requests welcome for design improvements, manufacturing refinements, and field deployment documentation.
+**Status:** MVP design, open-source release. Not clinically validated, not a
+medical device.

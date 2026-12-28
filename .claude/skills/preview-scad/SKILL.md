@@ -61,6 +61,12 @@ When working on OpenSCAD designs:
 
 This iterative process helps ensure the final design meets requirements.
 
+## Finding OpenSCAD
+
+The script uses `openscad` from `PATH`, then the standard macOS and Windows
+install paths. Set the `OPENSCAD` environment variable to point at a specific
+executable, for example a portable build.
+
 ## Next Steps
 
 Once the preview looks correct:

@@ -34,36 +34,6 @@ https://journals.sagepub.com/doi/full/10.1089/soro.2018.0021
 
 **</reference_link>**
 
-## Hackathon Evaluation
-
-**Overall: Strong technical solution, but with a significant alignment gap to the hackathon brief.**
-
----
-
-**Judging Criteria Breakdown**
-
-**1. Problem Identification & Relevance — 6/10**
-The problem you identified (painful, inconvenient, costly venipuncture for vulnerable elderly) is real and well-evidenced with nurse testimony and statistics. However, this is the most significant gap: the hackathon explicitly calls for solutions addressing *disaster and emergency response* settings. Your deck is almost entirely framed around routine elderly home care and nursing homes in Singapore — a very different context. Judges will likely ask why this is relevant to a flood, earthquake, or mass casualty scenario. You'd need to explicitly bridge this, e.g., by arguing that disaster-affected communities include chronically ill elderly who still need routine blood monitoring during prolonged crises.
-
-**2. Idea Concept & Originality — 8/10**
-The microneedle + active vacuum combination is genuinely innovative. The competitor analysis (slide 14) is impressive — you've benchmarked against real products with real pricing. The 4 mL draw vs. competitors' 0.5–0.8 mL is a compelling differentiator. The IP-in-progress mention adds credibility.
-
-**3. Feasibility & Scalability — 8/10**
-This is arguably your strongest section. The phased budget roadmap (slide 11), cost-per-test calculations (slides 18–19), market sizing (slide 13), and partner ecosystem (slides 12, 15) are unusually thorough for a student hackathon. The <$7 price point vs. $28–$28 competitors directly addresses the "low-cost" requirement.
-
-**4. Impact of Idea — 7/10**
-Slide 9 (equal opportunity to remote healthcare, better access to health screening, inclusive public health) and slide 10 (other vulnerable populations) show social impact thinking. The 34% cost reduction and elimination of onsite nurse dependency are concrete outcomes. However, quantified lives-saved or healthcare access metrics tied specifically to disaster scenarios are missing.
-
----
-
-**Top Recommendations Before the 14 March Pitch**
-
-The single most important fix is reframing the narrative around disaster/emergency relevance. Even one slide acknowledging that during disasters (e.g., post-flood displacement camps, prolonged blackouts disrupting hospital access) elderly patients with diabetes or heart disease still need routine blood monitoring — and that your device enables this without a nurse or clinic — would directly answer the judges' most obvious question.
-
-Beyond that, clarifying what "Kimini" is (the product name only appears in the annex slides, not the main deck), and adding a one-slide summary of how the device actually works for a non-technical judge would round it out nicely.
-
----
-
 # Analysis of 3D mechanism
 
 ---

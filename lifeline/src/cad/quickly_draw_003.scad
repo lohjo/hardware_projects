@@ -1,15 +1,12 @@
-// =============================================================
 // Quickly-Draw! Compact Vacuum Blood Sampler — v003
 // Fixes: continuous-zigzag accordion bellows, adaptive housing,
 //        section-view + assembled-view modes, connected vacutube,
 //        clearer needles + visible side port path.
-// =============================================================
 
 $fn = 64;
 explode    = 9;
 view_mode  = "explode";   // "explode" | "assembled" | "section"
 
-// --------- KEY DIMENSIONS (mm) ---------
 HOUSING_OD       = 34.0;
 HOUSING_WALL     = 1.6;
 
@@ -65,7 +62,6 @@ SKIN_SKIRT_OD    = 32.0;
 SKIN_SKIRT_ID    = 19.0;
 SKIN_SKIRT_H     = 2.5;
 
-// --------- HELPERS ---------
 function ez(base, idx) = base + (view_mode=="explode" ? explode*idx : 0);
 
 // helical coil approximated as sphere trail
@@ -110,7 +106,6 @@ module bellows(od, id, h, folds, wall){
 module needle_disc(){
     color("DarkSlateGray", 1.0)
         cylinder(d=NEEDLE_DISC_OD, h=NEEDLE_DISC_T, $fn=$fn);
-    // bright needles
     color("Silver", 1.0)
         for (ix = [0:NEEDLE_GRID-1])
             for (iy = [0:NEEDLE_GRID-1]){
@@ -180,7 +175,6 @@ module check_valve(){
     }
 }
 
-// plunger
 module plunger(){
     color("Silver"){
         cylinder(d=PLUNGER_OD, h=PLUNGER_LEN, $fn=$fn);
@@ -269,9 +263,6 @@ module ret_spring(){
              RET_SPRING_LEN, RET_SPRING_TURNS, wire_d=1.0);
 }
 
-// =============================================================
-// STACK z positions (assembled)
-// =============================================================
 Z_SKIRT          = 0;
 Z_NEEDLE_DISC    = SKIN_SKIRT_H;
 Z_MANIFOLD       = Z_NEEDLE_DISC + NEEDLE_DISC_T;
@@ -285,9 +276,6 @@ Z_BUTTON         = Z_ACT_SPRING + ACT_SPRING_LEN + BUTTON_STEM_H;
 // total assembled stack height, used for housing
 ASSEMBLED_H = Z_BELLOWS + BELLOWS_H + 2;
 
-// =============================================================
-// ASSEMBLY
-// =============================================================
 module assembly(){
     translate([0,0,ez(Z_SKIRT, 0)])           skin_skirt();
     translate([0,0,ez(Z_NEEDLE_DISC, 1)])     needle_disc();

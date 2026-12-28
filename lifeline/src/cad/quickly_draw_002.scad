@@ -1,14 +1,11 @@
-// =============================================================
 // Quickly-Draw! Compact Vacuum Blood Sampler — v002
 // Fixes: real accordion bellows, balanced explode, visible needles,
 //        autocenter-friendly proportions, vertical vacutube.
-// =============================================================
 
 $fn = 64;
 explode = 8;                    // tighter explode (mm)
 view_mode = "explode";          // "explode" | "assembled" | "section"
 
-// --------- KEY DIMENSIONS (mm) ---------
 HOUSING_OD       = 34.0;
 HOUSING_WALL     = 1.6;
 HOUSING_H        = 60.0;
@@ -65,7 +62,6 @@ SKIN_SKIRT_OD    = 32.0;
 SKIN_SKIRT_ID    = 19.0;
 SKIN_SKIRT_H     = 2.5;
 
-// --------- HELPERS ---------
 function ez(base, idx) = base + (view_mode=="explode" ? explode*idx : 0);
 
 // helical coil (sphere-trail approximation)
@@ -281,9 +277,6 @@ module ret_spring(){
              RET_SPRING_LEN, RET_SPRING_TURNS, wire_d=1.0);
 }
 
-// =============================================================
-// STACK z positions (assembled state, axis = +z up)
-// =============================================================
 Z_SKIRT          = 0;
 Z_NEEDLE_DISC    = SKIN_SKIRT_H;
 Z_MANIFOLD       = Z_NEEDLE_DISC + NEEDLE_DISC_T;
@@ -294,33 +287,20 @@ Z_PLUNGER_BASE   = Z_RET_SPRING + RET_SPRING_LEN - 2;
 Z_ACT_SPRING     = Z_BELLOWS + BELLOWS_H + 1;
 Z_BUTTON         = Z_ACT_SPRING + ACT_SPRING_LEN + BUTTON_STEM_H;
 
-// =============================================================
-// ASSEMBLY
-// =============================================================
 module assembly(){
-    // 0. skin skirt
     translate([0,0,ez(Z_SKIRT, 0)])           skin_skirt();
-    // 1. needle disc (needles point downward into skirt)
     translate([0,0,ez(Z_NEEDLE_DISC, 1)])     needle_disc();
-    // 2. manifold
     translate([0,0,ez(Z_MANIFOLD, 2)])        manifold();
-    // 3. check valve
     translate([0,0,ez(Z_CHECK_VALVE, 3)])     check_valve();
-    // 4. retraction spring
     translate([0,0,ez(Z_RET_SPRING, 4)])      ret_spring();
-    // 5. bellows
     translate([0,0,ez(Z_BELLOWS, 5)])         bellows_assy();
-    // 6. plunger inside bellows region
     translate([0,0,ez(Z_PLUNGER_BASE, 5)])    plunger();
-    // 7. actuation spring
     translate([0,0,ez(Z_ACT_SPRING, 6)])      act_spring();
-    // 8. button
     translate([0,0,ez(Z_BUTTON, 7)])          button();
-    // 9. housing — sized to envelop full assembled stack only,
-    //    in explode view it sits at base (won't envelop top items)
+    // housing envelops the assembled stack only, so in explode view it
+    // sits at the base instead of around the lifted parts
     translate([0,0,ez(Z_NEEDLE_DISC + NEEDLE_DISC_T, 1)])
         housing();
-    // 10. vacutube — vertical, port-side of manifold
     translate([HOUSING_OD/2 + 6 +
               (view_mode=="explode" ? explode*0.8 : 0),
               0,
