@@ -10,17 +10,22 @@ RENDER_MODE="preview"
 OUTPUT=""
 CAMERA=""
 
-# OpenSCAD path (macOS default)
-OPENSCAD="/Applications/OpenSCAD.app/Contents/MacOS/OpenSCAD"
+# Set OPENSCAD to override. Otherwise try PATH, then the per-OS install paths.
+if [[ -z "$OPENSCAD" ]]; then
+    for candidate in \
+        openscad \
+        "/Applications/OpenSCAD.app/Contents/MacOS/OpenSCAD" \
+        "/c/Program Files/OpenSCAD/openscad.exe" \
+        "/mnt/c/Program Files/OpenSCAD/openscad.exe"
+    do
+        if command -v "$candidate" &> /dev/null; then OPENSCAD="$candidate"; break; fi
+    done
+fi
 
-if [[ ! -x "$OPENSCAD" ]]; then
-    if command -v openscad &> /dev/null; then
-        OPENSCAD="openscad"
-    else
-        echo "Error: OpenSCAD not found at $OPENSCAD or in PATH"
-        echo "Please install OpenSCAD from https://openscad.org/"
-        exit 1
-    fi
+if ! command -v "$OPENSCAD" &> /dev/null; then
+    echo "Error: OpenSCAD not found. Install it from https://openscad.org/,"
+    echo "put it on PATH, or set OPENSCAD to the executable."
+    exit 1
 fi
 
 INPUT=""
@@ -116,16 +121,11 @@ CMD+=("$INPUT")
 echo "Rendering: $INPUT -> $OUTPUT"
 echo "Mode: $RENDER_MODE, Size: $SIZE"
 
-if OUTPUT=$("${CMD[@]}" 2>&1); then
-    if [[ -f "$OUTPUT" ]]; then
-        echo "Success: Preview saved to $OUTPUT"
-    else
-        if [[ -f "${BASENAME}_preview.png" ]]; then
-            echo "Success: Preview saved to ${BASENAME}_preview.png"
-        fi
-    fi
+if LOG=$("${CMD[@]}" 2>&1) && [[ -f "$OUTPUT" ]]; then
+    echo "Success: Preview saved to $OUTPUT"
 else
+    echo "Error: no preview written to $OUTPUT"
     echo "OpenSCAD output:"
-    echo "$OUTPUT"
+    echo "$LOG"
     exit 1
 fi
