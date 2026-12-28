@@ -7,7 +7,8 @@
 *.3mf
 .openscad/
 
-# Local check artifacts
+# Local check and verification artifacts
+/.verify-out/
 /build/
 /out/
 /tmp/

@@ -53,20 +53,26 @@ To change the design, edit the parameters at the top of
 ```bash
 .claude/skills/export-stl/scripts/export-stl.sh \
   lifeline/src/cad/quickly_draw_004.scad \
+  -D 'print_part="bellows"' --ascii \
   --output lifeline/src/stl/quickly_draw_bellows.stl
 ```
 
-Set `print_part` in the file, or pass `-D 'print_part="bellows"'` to OpenSCAD,
-to select which part is exported. Valid values are `bellows`, `manifold`,
-`housing`, `needle_disc`, `check_valve`, `button`, `plunger`, `skin_skirt`,
-and `all` for the whole assembly.
+`-D 'print_part="<part>"'` selects the part. Valid values are `bellows`,
+`manifold`, `housing`, `needle_disc`, `check_valve`, `button`, `plunger` and
+`skin_skirt`. Always pass one: the file's default is `all`, and a CGAL render
+of the whole assembly does not finish, because the spring coils are hundreds
+of unioned spheres.
 
 To render a preview:
 
 ```bash
 .claude/skills/preview-scad/scripts/render-scad.sh \
-  lifeline/src/cad/quickly_draw_004.scad --output preview.png
+  lifeline/src/cad/quickly_draw_004.scad \
+  -D 'view_mode="explode"' --output preview.png
 ```
+
+Preview rendering is fast for the whole assembly; only the STL export is not.
+`view_mode` is `assembled`, `explode` or `section`.
 
 ## Configuration
 

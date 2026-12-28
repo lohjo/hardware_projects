@@ -27,10 +27,15 @@ if ! command -v "$OPENSCAD" &> /dev/null; then
 fi
 
 INPUT=""
+DEFINES=()
 while [[ $# -gt 0 ]]; do
     case $1 in
         --output)
             OUTPUT="$2"
+            shift 2
+            ;;
+        -D)
+            DEFINES+=("-D" "$2")
             shift 2
             ;;
         --binary)
@@ -48,6 +53,9 @@ while [[ $# -gt 0 ]]; do
             echo "  --output <path>   Output STL path (default: <input>.stl)"
             echo "  --binary          Binary STL format (default, smaller)"
             echo "  --ascii           ASCII STL format (human-readable)"
+            echo "  -D <var=value>    Override a variable in the .scad file."
+            echo "                    Repeatable. Quote strings, e.g."
+            echo "                    -D 'print_part=\"bellows\"'"
             echo ""
             echo "Performs geometry validation during export:"
             echo "  - Non-manifold edges (holes in mesh)"
@@ -57,6 +65,7 @@ while [[ $# -gt 0 ]]; do
             echo "Example:"
             echo "  export-stl.sh model.scad"
             echo "  export-stl.sh model.scad --output print_ready.stl"
+            echo "  export-stl.sh assembly.scad -D 'print_part=\"bellows\"' --output bellows.stl"
             exit 0
             ;;
         -*)
@@ -98,6 +107,7 @@ echo ""
 
 CMD=("$OPENSCAD")
 CMD+=("--export-format" "$FORMAT")
+if [[ ${#DEFINES[@]} -gt 0 ]]; then CMD+=("${DEFINES[@]}"); fi
 CMD+=("-o" "$OUTPUT")
 CMD+=("$INPUT")
 

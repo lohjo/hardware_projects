@@ -29,8 +29,13 @@ if ! command -v "$OPENSCAD" &> /dev/null; then
 fi
 
 INPUT=""
+DEFINES=()
 while [[ $# -gt 0 ]]; do
     case $1 in
+        -D)
+            DEFINES+=("-D" "$2")
+            shift 2
+            ;;
         --output)
             OUTPUT="$2"
             shift 2
@@ -60,6 +65,9 @@ while [[ $# -gt 0 ]]; do
             echo ""
             echo "Options:"
             echo "  --output <path>       Output PNG path (default: <input>_preview.png)"
+            echo "  -D <var=value>        Override a variable in the .scad file."
+            echo "                        Repeatable. Quote strings, e.g."
+            echo "                        -D 'view_mode=\"explode\"'"
             echo "  --size <WxH>          Image size (default: 800x600)"
             echo "  --camera <params>     Camera position: x,y,z,tx,ty,tz,d"
             echo "  --colorscheme <name>  Color scheme (default: Cornfield)"
@@ -106,6 +114,7 @@ CMD=("$OPENSCAD")
 CMD+=("--viewall" "--autocenter")
 CMD+=("--imgsize" "${SIZE/x/,}")
 CMD+=("--colorscheme" "$COLORSCHEME")
+if [[ ${#DEFINES[@]} -gt 0 ]]; then CMD+=("${DEFINES[@]}"); fi
 
 if [[ -n "$CAMERA" ]]; then
     CMD+=("--camera" "$CAMERA")

@@ -163,27 +163,55 @@ def check_skill_scripts():
     bad = []
     with tempfile.TemporaryDirectory() as tmp:
         src = os.path.join(tmp, "fixture_001.scad")
-        with open(src, "w", encoding="utf-8") as fh:
-            fh.write("cube([10,10,10]);\n")
+        # newline="\n": OpenSCAD 2021.01 miscounts CRLF and rejects an
+        # if/else that spans lines.
+        with open(src, "w", encoding="utf-8", newline="\n") as fh:
+            fh.write('part = "cube";\n'
+                     'if (part == "cube") cube([10,10,10]);\n'
+                     'else cylinder(d=10, h=10, $fn=8);\n')
 
-        png = os.path.join(tmp, "named.png")
-        res = run([BASH, os.path.join(ROOT, ".claude/skills/preview-scad/scripts/render-scad.sh"),
-                   src, "--output", png])
+        # Run these the way a person does, as one shell command line. Passing
+        # an argument such as 'part="cylinder"' through a Windows argv into
+        # Git Bash mangles the quotes before the script ever sees them.
+        root = ROOT.replace("\\", "/")
+        unix_src = src.replace("\\", "/")
+        unix_tmp = tmp.replace("\\", "/")
+        render = f"'{root}/.claude/skills/preview-scad/scripts/render-scad.sh'"
+        export = f"'{root}/.claude/skills/export-stl/scripts/export-stl.sh'"
+
+        def sh(command, cwd=None):
+            return run([BASH, "-c", command], cwd=cwd)
+
+        png = f"{unix_tmp}/named.png"
+        res = sh(f"{render} '{unix_src}' --output '{png}'")
         if not os.path.exists(png):
             bad.append(f"render-scad.sh wrote no PNG: {res.stdout.strip()[-200:]}")
         elif png not in res.stdout:
             bad.append("render-scad.sh did not report the --output path it wrote")
 
-        stl = os.path.join(tmp, "named.stl")
-        res = run([BASH, os.path.join(ROOT, ".claude/skills/export-stl/scripts/export-stl.sh"),
-                   src, "--output", stl])
+        stl = f"{unix_tmp}/named.stl"
+        res = sh(f"{export} '{unix_src}' --output '{stl}'")
         if not os.path.exists(stl):
             bad.append(f"export-stl.sh wrote no STL: {res.stdout.strip()[-200:]}")
         elif "Triangles: 12" not in res.stdout:
             bad.append("export-stl.sh did not report 12 triangles for a cube")
 
-        res = run([BASH, os.path.join(ROOT, ".claude/skills/openscad/scripts/version-scad.sh"),
-                   "fixture"], cwd=tmp)
+        # -D must reach OpenSCAD, or the documented per-part export renders
+        # the whole assembly instead, which never finishes.
+        picked = f"{unix_tmp}/picked.stl"
+        res = sh(f"""{export} '{unix_src}' -D 'part="cylinder"' --output '{picked}'""")
+        if not os.path.exists(picked):
+            bad.append(f"export-stl.sh -D wrote no STL: {res.stdout.strip()[-200:]}")
+        elif "Triangles: 12" in res.stdout:
+            bad.append("export-stl.sh ignored -D and exported the default part")
+
+        picked_png = f"{unix_tmp}/picked.png"
+        res = sh(f"""{render} '{unix_src}' -D 'part="cylinder"' --output '{picked_png}'""")
+        if not os.path.exists(picked_png):
+            bad.append(f"render-scad.sh -D wrote no PNG: {res.stdout.strip()[-200:]}")
+
+        version = f"'{root}/.claude/skills/openscad/scripts/version-scad.sh'"
+        res = sh(f"{version} fixture", cwd=tmp)
         if "fixture_002" not in res.stdout:
             bad.append(f"version-scad.sh did not advance to fixture_002: {res.stdout.strip()}")
     report("design skills run end to end", bad,

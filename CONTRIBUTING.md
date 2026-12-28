@@ -24,11 +24,13 @@ affected parts and commit them in the same pull request:
 ```bash
 .claude/skills/export-stl/scripts/export-stl.sh \
   lifeline/src/cad/quickly_draw_004.scad \
+  -D 'print_part="<part>"' --ascii \
   --output lifeline/src/stl/quickly_draw_<part>.stl
 ```
 
-Set `print_part` in the file, or pass `-D 'print_part="<part>"'`, to choose
-the part. The earlier versions v001 to v003 are kept as a design record and
+Always pass `-D 'print_part="<part>"'`. Without it the file's default of
+`all` renders the whole assembly, including the spring coils, and the export
+does not finish. The earlier versions v001 to v003 are kept as a design record and
 are not expected to change.
 
 Keep the parameters at the top of the file. Readers adapt this design to

@@ -2,6 +2,9 @@
 # checkout on Windows.
 *.sh text eol=lf
 
+# OpenSCAD 2021.01 miscounts CRLF and rejects an if/else that spans lines.
+*.scad text eol=lf
+
 *.stl -text
 *.png binary
 *.mp4 binary
