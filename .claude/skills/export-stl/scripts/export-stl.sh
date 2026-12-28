@@ -1,19 +1,16 @@
 #!/bin/bash
 
 # OpenSCAD to STL Exporter with Geometry Validation
-# Converts .scad files to .stl for 3D printing
 # Checks for non-manifold geometry and other printability issues
 
 set -e
 
-# Default values
 OUTPUT=""
-FORMAT="binstl"  # Binary STL by default
+FORMAT="binstl"
 
 # OpenSCAD path (macOS default)
 OPENSCAD="/Applications/OpenSCAD.app/Contents/MacOS/OpenSCAD"
 
-# Check if OpenSCAD exists
 if [[ ! -x "$OPENSCAD" ]]; then
     if command -v openscad &> /dev/null; then
         OPENSCAD="openscad"
@@ -24,7 +21,6 @@ if [[ ! -x "$OPENSCAD" ]]; then
     fi
 fi
 
-# Parse arguments
 INPUT=""
 while [[ $# -gt 0 ]]; do
     case $1 in
@@ -74,7 +70,6 @@ while [[ $# -gt 0 ]]; do
     esac
 done
 
-# Validate input
 if [[ -z "$INPUT" ]]; then
     echo "Error: No input file specified"
     echo "Usage: export-stl.sh <input.scad> [options]"
@@ -86,7 +81,6 @@ if [[ ! -f "$INPUT" ]]; then
     exit 1
 fi
 
-# Determine output path
 if [[ -z "$OUTPUT" ]]; then
     BASENAME="${INPUT%.scad}"
     OUTPUT="${BASENAME}.stl"
@@ -97,7 +91,6 @@ echo "Export STL: $(basename "$INPUT")"
 echo "========================================"
 echo ""
 
-# Build OpenSCAD command
 CMD=("$OPENSCAD")
 CMD+=("--export-format" "$FORMAT")
 CMD+=("-o" "$OUTPUT")
@@ -108,7 +101,6 @@ echo "Rendering and exporting..."
 RESULT=$("${CMD[@]}" 2>&1) || true
 EXIT_CODE=$?
 
-# Check for geometry warnings
 WARNINGS=""
 HAS_ISSUES=false
 
@@ -128,18 +120,15 @@ if echo "$RESULT" | grep -qi "degenerate"; then
 fi
 
 if echo "$RESULT" | grep -qi "WARNING\|warning"; then
-    # Capture other warnings
     OTHER_WARNS=$(echo "$RESULT" | grep -i "warning" | head -5)
     if [[ -n "$OTHER_WARNS" ]]; then
         WARNINGS="$WARNINGS\n- Other warnings:\n$OTHER_WARNS"
     fi
 fi
 
-# Check if export succeeded
 if [[ -f "$OUTPUT" ]]; then
     SIZE=$(ls -lh "$OUTPUT" | awk '{print $5}')
 
-    # Get triangle count from binary STL
     if [[ "$FORMAT" == "binstl" ]]; then
         TRIANGLES=$(od -An -tu4 -j80 -N4 "$OUTPUT" | tr -d ' ')
     fi
@@ -152,7 +141,6 @@ if [[ -f "$OUTPUT" ]]; then
         echo "Triangles: $TRIANGLES"
     fi
 
-    # Report geometry validation
     echo ""
     echo "--- Geometry Validation ---"
 

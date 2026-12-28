@@ -1,11 +1,9 @@
 #!/bin/bash
 
 # OpenSCAD Preview Renderer
-# Renders .scad files to PNG images for visual verification
 
 set -e
 
-# Default values
 SIZE="800x600"
 COLORSCHEME="Cornfield"
 RENDER_MODE="preview"
@@ -15,9 +13,7 @@ CAMERA=""
 # OpenSCAD path (macOS default)
 OPENSCAD="/Applications/OpenSCAD.app/Contents/MacOS/OpenSCAD"
 
-# Check if OpenSCAD exists
 if [[ ! -x "$OPENSCAD" ]]; then
-    # Try finding it in PATH
     if command -v openscad &> /dev/null; then
         OPENSCAD="openscad"
     else
@@ -27,7 +23,6 @@ if [[ ! -x "$OPENSCAD" ]]; then
     fi
 fi
 
-# Parse arguments
 INPUT=""
 while [[ $# -gt 0 ]]; do
     case $1 in
@@ -86,7 +81,6 @@ while [[ $# -gt 0 ]]; do
     esac
 done
 
-# Validate input
 if [[ -z "$INPUT" ]]; then
     echo "Error: No input file specified"
     echo "Usage: render-scad.sh <input.scad> [options]"
@@ -98,14 +92,11 @@ if [[ ! -f "$INPUT" ]]; then
     exit 1
 fi
 
-# Determine output path
 if [[ -z "$OUTPUT" ]]; then
-    # Remove .scad extension and add _preview.png
     BASENAME="${INPUT%.scad}"
     OUTPUT="${BASENAME}_preview.png"
 fi
 
-# Build OpenSCAD command
 CMD=("$OPENSCAD")
 CMD+=("--viewall" "--autocenter")
 CMD+=("--imgsize" "${SIZE/x/,}")
@@ -122,7 +113,6 @@ fi
 CMD+=("-o" "$OUTPUT")
 CMD+=("$INPUT")
 
-# Run OpenSCAD
 echo "Rendering: $INPUT -> $OUTPUT"
 echo "Mode: $RENDER_MODE, Size: $SIZE"
 
@@ -130,7 +120,6 @@ if OUTPUT=$("${CMD[@]}" 2>&1); then
     if [[ -f "$OUTPUT" ]]; then
         echo "Success: Preview saved to $OUTPUT"
     else
-        # OpenSCAD succeeded but check if file exists
         if [[ -f "${BASENAME}_preview.png" ]]; then
             echo "Success: Preview saved to ${BASENAME}_preview.png"
         fi

@@ -1,15 +1,11 @@
-// =============================================================
 // Quickly-Draw! Compact Vacuum Blood Sampler — v001
 // Parametric assembly. OpenSCAD 2021.01 compatible (no libs).
 // All dims in mm. Operating vacuum -80 to -96 kPa.
-// =============================================================
 
-// --------- GLOBAL RENDER PARAMS ---------
 $fn = 48;                       // circle facets (preview-friendly)
 explode = 18;                   // explode gap (mm). 0 = assembled
 show_section = false;           // set true to slice -X half away
 
-// --------- TOP-LEVEL DIMENSIONS ---------
 HOUSING_OD       = 32.0;        // outer housing diameter
 HOUSING_WALL     = 1.6;         // housing wall thickness
 HOUSING_H        = 70.0;        // body section height (excl. tube + button)
@@ -76,10 +72,6 @@ Z_BELLOWS        = Z_RET_SPRING + RET_SPRING_LEN;
 Z_PLUNGER_TOP    = Z_BELLOWS + BELLOWS_H;
 Z_ACT_SPRING     = Z_PLUNGER_TOP;
 Z_BUTTON         = Z_ACT_SPRING + ACT_SPRING_LEN;
-
-// =============================================================
-// MODULES
-// =============================================================
 
 // helper: shifted z for explode along central axis
 function ez(base, idx) = base + explode * idx;
@@ -193,7 +185,6 @@ module check_valve(){
     }
 }
 
-// plunger shaft
 module plunger(){
     color("Silver"){
         cylinder(d=PLUNGER_OD, h=PLUNGER_LEN, $fn=$fn);
@@ -241,7 +232,6 @@ module skin_skirt(){
     }
 }
 
-// vacutube reservoir
 module vacutube(){
     color("Crimson", 0.7){
         // body
@@ -257,7 +247,6 @@ module vacutube(){
     }
 }
 
-// button (top user-interface)
 module button(){
     color("RoyalBlue"){
         // domed cap
@@ -273,53 +262,36 @@ module button(){
     }
 }
 
-// actuation spring (heavy)
 module act_spring(){
     color("Gold")
         coil(ACT_SPRING_OD, ACT_SPRING_ID,
              ACT_SPRING_LEN, ACT_SPRING_TURNS, wire_d=1.4);
 }
 
-// retraction spring (light)
 module ret_spring(){
     color("Khaki")
         coil(RET_SPRING_OD, RET_SPRING_ID,
              RET_SPRING_LEN, RET_SPRING_TURNS, wire_d=0.9);
 }
 
-// =============================================================
-// FULL ASSEMBLY (exploded along central axis)
-// =============================================================
 module assembly(){
-    // 1. skin skirt (bottom)
     translate([0,0,ez(Z_SKIRT, 0)])      skin_skirt();
-    // 2. needle disc (5x5 array)
     translate([0,0,ez(Z_NEEDLE_DISC, 1)]) needle_disc();
-    // 3. manifold
     translate([0,0,ez(Z_MANIFOLD, 2)])   manifold();
-    // 4. check valve
     translate([0,0,ez(Z_CHECK_VALVE, 3)]) check_valve();
-    // 5. retraction spring
     translate([0,0,ez(Z_RET_SPRING, 4)])  ret_spring();
-    // 6. bellows
     translate([0,0,ez(Z_BELLOWS, 5)])     bellows_assy();
-    // 7. plunger (inside bellows region)
     translate([0,0,ez(Z_RET_SPRING + RET_SPRING_LEN + 1, 5)])
         plunger();
-    // 8. actuation spring
     translate([0,0,ez(Z_ACT_SPRING, 6)])  act_spring();
-    // 9. button
     translate([0,0,ez(Z_BUTTON, 7)])      button();
-    // 10. housing (outer shell, semi-transparent)
     translate([0,0,ez(Z_NEEDLE_DISC, 1)]) housing();
-    // 11. vacutube (lateral, attached to manifold side port)
     translate([MANIFOLD_OD/2 + 6 + (explode>0?explode*0.6:0),
               0, ez(Z_MANIFOLD, 2) + MANIFOLD_T/2])
         rotate([0,90,0])
             vacutube();
 }
 
-// optional sectioning
 module main(){
     if (show_section){
         difference(){
