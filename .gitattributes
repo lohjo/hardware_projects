@@ -1,0 +1,7 @@
+# Shell scripts must keep LF, or they fail to run on Linux CI after a
+# checkout on Windows.
+*.sh text eol=lf
+
+*.stl -text
+*.png binary
+*.mp4 binary
