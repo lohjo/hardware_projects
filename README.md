@@ -104,7 +104,9 @@ manifold and the button.
 ## Contributing
 
 See [CONTRIBUTING.md](CONTRIBUTING.md). To report a security or safety issue,
-see [SECURITY.md](SECURITY.md).
+see [SECURITY.md](SECURITY.md). Nothing here is deployed;
+[docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) records that and covers what CI
+costs and how to publish a page if you want one.
 
 ## Licence
 
