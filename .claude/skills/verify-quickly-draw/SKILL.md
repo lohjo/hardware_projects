@@ -40,10 +40,10 @@ command below writes into `.verify-out/`, which is gitignored.
 Confirm the environment before blaming the model.
 
 ```bash
-"$OPENSCAD" --version                       # expect 2021.01 or newer
-python3 -c 'import sys; print(sys.version)' # expect 3.9 or newer
-git -C . status --short                     # expect a clean tree
-./scripts/check.sh                          # expect: all checks passed
+"$OPENSCAD" --version                        # expect 2021.01 or newer
+"${PYTHON:-python}" -c 'import sys; print(sys.version)'  # expect 3.9 or newer
+git -C . status --short                      # expect a clean tree
+./scripts/check.sh                           # expect: all checks passed
 ```
 
 If `check.sh` fails, read its `fix:` line and stop. Everything below assumes
@@ -53,6 +53,10 @@ Common environment faults:
 
 - `openscad: command not found` on Windows. The installer does not touch
   `PATH`. Set `OPENSCAD`.
+- `Python was not found` from `python3` on Windows. `python3` is a Microsoft
+  Store stub there that prints an advert and exits non-zero. Use `python` or
+  `py`, or set `PYTHON` to the interpreter. `check.sh` already probes for a
+  working one, so this only affects the version line above.
 - `Parser error in line 1`. The `.scad` file has a UTF-8 byte order mark.
   2021.01 cannot read one.
 - A PNG export fails with an X server error on Linux. Wrap the command in
